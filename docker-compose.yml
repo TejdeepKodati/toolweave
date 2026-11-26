@@ -1,0 +1,21 @@
+services:
+  toolweave:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: toolweave-workbench
+    ports:
+      - "8000:8000"
+    environment:
+      - TOOLWEAVE_DB_PATH=/app/data/toolweave.db
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+    volumes:
+      - toolweave_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  toolweave_data:
